@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upper Body Pro - Prog Muscu</title>
+<link rel="apple-touch-icon" href="icon.png">
+    
+    <meta name="apple-mobile-web-app-title" content="Upper Pro">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --primary-color: #FFD700; /* Jaune Fitness Park */
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px; /* Espace pour la barre de navigation */
+        }
+
+        header {
+            background-color: var(--surface-color);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 { margin: 0; font-size: 24px; color: var(--primary-color); }
+        p.subtitle { margin: 5px 0 0; font-size: 14px; color: var(--text-muted); }
+
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exercise-card {
+            background-color: var(--surface-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .exercise-card h3 { margin: 0 0 10px; font-size: 18px; }
+        .exercise-card p { margin: 0 0 15px; font-size: 14px; color: var(--text-muted); }
+
+        .sets-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .set-checkbox {
+            display: none;
+        }
+
+        .set-label {
+            background-color: #333;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #555;
+        }
+
+        .set-checkbox:checked + .set-label {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+        }
+
+        /* Barre de navigation basculante (style appli mobile) */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--surface-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 30%;
+        }
+
+        .nav-btn.active { color: var(--primary-color); font-weight: bold; }
+        .nav-icon { font-size: 24px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Upper Body Pro</h1>
+        <p class="subtitle">Focus Pecs & Bras - Volume Max</p>
+    </header>
+
+    <div class="container">
+        <div id="seance1" class="tab-content active">
+            <h2>Séance 1 : Push (Pecs/Triceps)</h2>
+            <div class="exercise-card">
+                <h3>1. Développé couché (Barre ou Haltères)</h3>
+                <p>4 séries de 8 à 10 reps - Repos: 2min</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s1_e1_1" class="set-checkbox"><label for="s1_e1_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s1_e1_2" class="set-checkbox"><label for="s1_e1_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s1_e1_3" class="set-checkbox"><label for="s1_e1_3" class="set-label">S3</label>
+                    <input type="checkbox" id="s1_e1_4" class="set-checkbox"><label for="s1_e1_4" class="set-label">S4</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>2. Développé incliné (Machine ou Haltères)</h3>
+                <p>3 séries de 10 à 12 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s1_e2_1" class="set-checkbox"><label for="s1_e2_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s1_e2_2" class="set-checkbox"><label for="s1_e2_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s1_e2_3" class="set-checkbox"><label for="s1_e2_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>3. Écartés à la poulie vis-à-vis</h3>
+                <p>3 séries de 12 à 15 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s1_e3_1" class="set-checkbox"><label for="s1_e3_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s1_e3_2" class="set-checkbox"><label for="s1_e3_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s1_e3_3" class="set-checkbox"><label for="s1_e3_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>4. Extension Triceps à la poulie haute (Corde)</h3>
+                <p>4 séries de 10 à 12 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s1_e4_1" class="set-checkbox"><label for="s1_e4_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s1_e4_2" class="set-checkbox"><label for="s1_e4_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s1_e4_3" class="set-checkbox"><label for="s1_e4_3" class="set-label">S3</label>
+                    <input type="checkbox" id="s1_e4_4" class="set-checkbox"><label for="s1_e4_4" class="set-label">S4</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>5. Élévations latérales (Haltères)</h3>
+                <p>3 séries de 12 à 15 reps - Repos: 1min</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s1_e5_1" class="set-checkbox"><label for="s1_e5_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s1_e5_2" class="set-checkbox"><label for="s1_e5_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s1_e5_3" class="set-checkbox"><label for="s1_e5_3" class="set-label">S3</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="seance2" class="tab-content">
+            <h2>Séance 2 : Pull (Dos/Biceps)</h2>
+            <div class="exercise-card">
+                <h3>1. Tirage vertical (Latt Pulldown)</h3>
+                <p>4 séries de 8 à 10 reps - Repos: 2min</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s2_e1_1" class="set-checkbox"><label for="s2_e1_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s2_e1_2" class="set-checkbox"><label for="s2_e1_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s2_e1_3" class="set-checkbox"><label for="s2_e1_3" class="set-label">S3</label>
+                    <input type="checkbox" id="s2_e1_4" class="set-checkbox"><label for="s2_e1_4" class="set-label">S4</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>2. Tirage horizontal (Rowing poulie basse)</h3>
+                <p>3 séries de 10 à 12 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s2_e2_1" class="set-checkbox"><label for="s2_e2_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s2_e2_2" class="set-checkbox"><label for="s2_e2_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s2_e2_3" class="set-checkbox"><label for="s2_e2_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>3. Face Pull (Poulie)</h3>
+                <p>3 séries de 12 à 15 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s2_e3_1" class="set-checkbox"><label for="s2_e3_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s2_e3_2" class="set-checkbox"><label for="s2_e3_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s2_e3_3" class="set-checkbox"><label for="s2_e3_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>4. Curl Biceps aux haltères (Alterné)</h3>
+                <p>4 séries de 10 à 12 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s2_e4_1" class="set-checkbox"><label for="s2_e4_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s2_e4_2" class="set-checkbox"><label for="s2_e4_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s2_e4_3" class="set-checkbox"><label for="s2_e4_3" class="set-label">S3</label>
+                    <input type="checkbox" id="s2_e4_4" class="set-checkbox"><label for="s2_e4_4" class="set-label">S4</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="seance3" class="tab-content">
+            <h2>Séance 3 : Focus Bras & Rappel Pecs</h2>
+            <div class="exercise-card">
+                <h3>1. Dips (ou machine Dips assistés)</h3>
+                <p>3 séries de 8 à 12 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s3_e1_1" class="set-checkbox"><label for="s3_e1_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s3_e1_2" class="set-checkbox"><label for="s3_e1_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s3_e1_3" class="set-checkbox"><label for="s3_e1_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>2. Pec Deck (Machine Écartés)</h3>
+                <p>3 séries de 12 à 15 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s3_e2_1" class="set-checkbox"><label for="s3_e2_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s3_e2_2" class="set-checkbox"><label for="s3_e2_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s3_e2_3" class="set-checkbox"><label for="s3_e2_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>3. Curl pupitre (Barre EZ ou Machine)</h3>
+                <p>3 séries de 10 à 12 reps - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s3_e3_1" class="set-checkbox"><label for="s3_e3_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s3_e3_2" class="set-checkbox"><label for="s3_e3_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s3_e3_3" class="set-checkbox"><label for="s3_e3_3" class="set-label">S3</label>
+                </div>
+            </div>
+            <div class="exercise-card">
+                <h3>4. SUPERSET: Triceps poulie + Curl Marteau</h3>
+                <p>3 séries (12 reps chaque) - Repos: 1m30</p>
+                <div class="sets-container">
+                    <input type="checkbox" id="s3_e4_1" class="set-checkbox"><label for="s3_e4_1" class="set-label">S1</label>
+                    <input type="checkbox" id="s3_e4_2" class="set-checkbox"><label for="s3_e4_2" class="set-label">S2</label>
+                    <input type="checkbox" id="s3_e4_3" class="set-checkbox"><label for="s3_e4_3" class="set-label">S3</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('seance1', this)">
+            <span class="nav-icon">💪</span>
+            S1: Push
+        </button>
+        <button class="nav-btn" onclick="switchTab('seance2', this)">
+            <span class="nav-icon">🦍</span>
+            S2: Pull
+        </button>
+        <button class="nav-btn" onclick="switchTab('seance3', this)">
+            <span class="nav-icon">🔥</span>
+            S3: Bras
+        </button>
+    </nav>
+
+    <script>
+        function switchTab(tabId, btnElement) {
+            // Cacher toutes les séances
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Enlever l'état actif de tous les boutons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Afficher la bonne séance et activer le bouton
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
